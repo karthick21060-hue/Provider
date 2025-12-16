@@ -1,0 +1,512 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+.app {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    min-height: 100vh;
+}
+
+.brand-header {
+    background: linear-gradient(135deg, #7a1b7a 0%, #9d2b9d 100%);
+    color: white;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+.brand-left {
+    flex: 1;
+}
+
+.brand-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    outline: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.brand-title:focus {
+    border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.brand-sub {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-top: 0.5rem;
+    outline: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.brand-sub:focus {
+    border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.brand-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.brand-meta {
+    text-align: right;
+    font-size: 0.9rem;
+}
+
+.brand-meta-line {
+    margin-bottom: 0.5rem;
+}
+
+.brand-meta-line span:first-child {
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+.brand-meta-line span[contenteditable] {
+    outline: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+    display: inline-block;
+    min-width: 150px;
+}
+
+.brand-meta-line span[contenteditable]:focus {
+    border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    color: #7a1b7a;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn.primary {
+    background: white;
+    color: #7a1b7a;
+    font-weight: 600;
+}
+
+.sheet {
+    padding: 2rem;
+}
+
+.sheet-top {
+    margin-bottom: 2rem;
+}
+
+.doc-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #7a1b7a;
+    margin-bottom: 1.5rem;
+}
+
+.doc-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.doc-meta label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #555;
+}
+
+.doc-meta input,
+.doc-meta select {
+    padding: 0.75rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.doc-meta input:focus,
+.doc-meta select:focus {
+    outline: none;
+    border-color: #7a1b7a;
+}
+
+.party {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.bill-to,
+.ship-to {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.party-title {
+    font-weight: 600;
+    color: #7a1b7a;
+    font-size: 1rem;
+}
+
+.party textarea {
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    resize: vertical;
+    min-height: 100px;
+    transition: border-color 0.2s;
+}
+
+.party textarea:focus {
+    outline: none;
+    border-color: #7a1b7a;
+}
+
+.items {
+    margin-bottom: 2rem;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+thead {
+    background: #7a1b7a;
+    color: white;
+}
+
+th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+td {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+tbody tr:hover {
+    background: #f9f9f9;
+}
+
+tbody input,
+tbody select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+}
+
+tbody input:focus,
+tbody select:focus {
+    outline: none;
+    border-color: #7a1b7a;
+}
+
+tbody .btn-remove {
+    padding: 0.5rem;
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.2s;
+}
+
+tbody .btn-remove:hover {
+    background: #cc0000;
+}
+
+tfoot .btn {
+    width: 100%;
+    margin: 0;
+    background: #7a1b7a;
+    color: white;
+}
+
+tfoot .btn:hover {
+    background: #9d2b9d;
+}
+
+.totals {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.notes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.notes label {
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.notes textarea {
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    resize: vertical;
+    min-height: 150px;
+    transition: border-color 0.2s;
+}
+
+.notes textarea:focus {
+    outline: none;
+    border-color: #7a1b7a;
+}
+
+.summary {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 6px;
+    border: 2px solid #e0e0e0;
+}
+
+.sum-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 0.95rem;
+}
+
+.sum-row:last-child {
+    border-bottom: none;
+}
+
+.sum-row.grand {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #7a1b7a;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid #7a1b7a;
+}
+
+.tax-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tax-label input {
+    width: 60px;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+}
+
+.tax-label input:focus {
+    outline: none;
+    border-color: #7a1b7a;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 2rem;
+    border-top: 2px solid #e0e0e0;
+}
+
+.actions .btn {
+    flex: 1;
+    min-width: 150px;
+    background: #7a1b7a;
+    color: white;
+}
+
+.actions .btn:hover {
+    background: #9d2b9d;
+}
+
+@media print {
+    body {
+        background: white;
+    }
+    
+    .app {
+        max-width: 100%;
+    }
+    
+    .brand-header {
+        background: #7a1b7a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .actions {
+        display: none;
+    }
+    
+    .btn-remove {
+        display: none;
+    }
+    
+    tfoot {
+        display: none;
+    }
+    
+    /* Remove all input field borders and backgrounds */
+    input[type="text"],
+    input[type="number"],
+    input[type="time"],
+    textarea,
+    select {
+        border: none !important;
+        border-bottom: 1px solid transparent !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: none !important;
+        padding: 0 !important;
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+    }
+    
+    /* Make contenteditable elements look like normal text */
+    [contenteditable="true"] {
+        border: none !important;
+        outline: none !important;
+    }
+    
+    /* Remove borders from table inputs */
+    tbody input,
+    tbody select {
+        border: none !important;
+        background: transparent !important;
+    }
+    
+    /* Remove borders from party textareas */
+    .party textarea {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+    }
+    
+    /* Remove borders from notes textarea */
+    .notes textarea {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+    }
+    
+    /* Remove borders from meta inputs */
+    .doc-meta input,
+    .doc-meta select {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+    }
+    
+    /* Remove borders from tax percentage inputs */
+    .tax-label input {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+    }
+    
+    /* Remove table border wrapper */
+    .table-wrap {
+        border: none !important;
+    }
+    
+    /* Hide empty input fields and their labels */
+    input.empty-field,
+    textarea.empty-field,
+    select.empty-field,
+    label.empty-field,
+    .ship-to.empty-field,
+    #itemsBody tr.empty-field {
+        display: none !important;
+    }
+    
+    /* Hide label when its associated input is empty */
+    .doc-meta label:has(input.empty-field),
+    .doc-meta label:has(select.empty-field) {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .brand-header {
+        flex-direction: column;
+    }
+    
+    .brand-right {
+        align-items: flex-start;
+        width: 100%;
+    }
+    
+    .party {
+        grid-template-columns: 1fr;
+    }
+    
+    .totals {
+        grid-template-columns: 1fr;
+    }
+    
+    .doc-meta {
+        grid-template-columns: 1fr;
+    }
+}
+

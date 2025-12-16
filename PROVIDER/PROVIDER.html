@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Provider</title>
+    <meta name="theme-color" content="#7a1b7a" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><rect width='128' height='128' rx='24' fill='%237a1b7a'/><g transform='translate(22,20)' fill='white'><path d='M72 24c-2-10-12-18-26-18-10 0-18 4-24 10 0 0-8-2-12 4s2 12 2 12-6 6-6 14 6 14 14 14c4 0 8-2 10-4 2 8 8 14 18 16 16 3 30-8 30-24 0-8-2-12-6-14zM28 54c-4 0-8-4-8-8s4-8 8-8 8 4 8 8-4 8-8 8zm40 6c-6 2-14 0-18-6 10-2 18-10 20-20 6 6 6 22-2 26z'/></g></svg>">
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <header class="brand-header">
+            <div class="brand-left">
+                <div class="brand-title" contenteditable="true" spellcheck="false">Kavin Enterprises</div>
+                <div class="brand-sub" contenteditable="true" spellcheck="false">No. 42/18, Amman Koil Street, Sulpumalkarai, Erukkancherry, Chennai - 118.</div>
+                <div class="brand-sub" contenteditable="true" spellcheck="false">Email: as.kavin25@gmail.com</div>
+            </div>
+            <div class="brand-right">
+                <div class="brand-meta">
+                    <div class="brand-meta-line"><span>GSTIN:</span> <span contenteditable="true" spellcheck="false">33DFQPK6418L1Z7</span></div>
+                    <div class="brand-meta-line"><span>Phone:</span> <span contenteditable="true" spellcheck="false">9551980920, 9840319504</span></div>
+                </div>
+                <button class="btn primary" id="btnNew">New</button>
+            </div>
+        </header>
+
+        <main class="sheet">
+            <section class="sheet-top">
+                <div class="doc-title" id="docTitle">Tax Invoice</div>
+                <div class="doc-meta">
+                    <label>
+                        Category
+                        <select id="docType">
+                            <option value="invoice">Tax Invoice</option>
+                            <option value="quotation">Quotation</option>
+                        </select>
+                    </label>
+                    <label>
+                        Party
+                        <input id="partyName" type="text" placeholder="Party name" />
+                    </label>
+                    <label>
+                        Invoice No.
+                        <input id="invoiceNo" type="text" />
+                    </label>
+                    <label>
+                        Date
+                        <input id="invoiceDate" type="text" placeholder="DD/MM/YYYY" maxlength="10" />
+                    </label>
+                    <label>
+                        Time
+                        <input id="invoiceTime" type="time" />
+                    </label>
+                </div>
+            </section>
+
+            <section class="party">
+                <div class="bill-to">
+                    <div class="party-title">To,</div>
+                    <textarea id="customerBlock" placeholder="Customer name & address"></textarea>
+                </div>
+                <div class="ship-to">
+                    <div class="party-title">Ship To (optional)</div>
+                    <textarea id="shipBlock" placeholder="Shipping name & address"></textarea>
+                </div>
+            </section>
+
+            <section class="items">
+                <div class="table-wrap">
+                    <table id="itemsTable">
+                        <thead>
+                            <tr>
+                                <th style="width:40px">S.No.</th>
+                                <th>Descriptions</th>
+                                <th style="width:80px">Type</th>
+                                <th style="width:80px">Qty.</th>
+                                <th style="width:120px">Rate</th>
+                                <th style="width:140px">Amount</th>
+                                <th style="width:40px"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsBody">
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="7">
+                                    <button class="btn" id="addRow">+ Add Item</button>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+
+            <section class="totals">
+                <div class="notes">
+                    <label>Notes
+                        <textarea id="notes" placeholder="Warranty, terms and conditions..."></textarea>
+                    </label>
+                </div>
+                <div class="summary">
+                    <div class="sum-row"><span>Total Assl Value</span><span id="subTotal">0</span></div>
+                    <div class="sum-row">
+                        <label class="tax-label">CGST % <input id="cgstPct" type="number" min="0" step="0.01" value="9"/></label>
+                        <span id="cgstAmt">0</span>
+                    </div>
+                    <div class="sum-row">
+                        <label class="tax-label">SGST % <input id="sgstPct" type="number" min="0" step="0.01" value="9"/></label>
+                        <span id="sgstAmt">0</span>
+                    </div>
+                    <div class="sum-row"><span>Round Off (-)</span><span id="roundOff">0</span></div>
+                    <div class="sum-row grand"><span>Grand Total</span><span id="grandTotal">0</span></div>
+                </div>
+            </section>
+
+            <section class="actions">
+                <button class="btn" id="btnSave">Save</button>
+                <button class="btn" id="btnLoad">Load</button>
+                <button class="btn" id="btnPrint">Print / PDF</button>
+                <button class="btn" id="btnExport">Export JSON</button>
+                <input type="file" id="fileImport" accept="application/json" hidden />
+                <button class="btn" id="btnImport">Import JSON</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
